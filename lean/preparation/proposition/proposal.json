@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every directed cycle of length $n\\ge 3$ and every common diffusion coefficient $D>0$",
+      "id": "cycle-and-diffusion",
+      "lean_fragment": "  ∀ (n : ℕ) (hn : 3 ≤ n) (D : ℝ), 0 < D →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index the species by $i\\in\\mathbb{Z}/n\\mathbb{Z}$, so all neighbour indices are taken modulo $n$.",
+      "id": "cyclic-neighbours",
+      "lean_fragment": "    let prev : Fin n → Fin n := fun i =>\n      ⟨(i.val + (n - 1)) % n, Nat.mod_lt _ (by omega)⟩\n    let next : Fin n → Fin n := fun i =>\n      ⟨(i.val + 1) % n, Nat.mod_lt _ (by omega)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bias parameter is $a=0$. The interaction matrix is skew-symmetric and the one-dimensional equation for the species fractions is\n$$\n\\partial_t u_i(x,t)=u_i(x,t)\\bigl(u_{i-1}(x,t)-u_{i+1}(x,t)\\bigr)+D\\,\\partial_{xx}u_i(x,t).\n$$",
+      "id": "zero-bias-reaction",
+      "lean_fragment": "      (∀ i z, D * deriv (deriv (W i)) z =\n        c * deriv (W i) z - W i z * (W (prev i) z - W (next i) z))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A periodic travelling wave has the form $u_i(x,t)=W_i(x+ct)$ with signed speed $c\\in\\mathbb{R}\\setminus\\{0\\}$. The profiles $W_i\\colon\\mathbb{R}\\to\\mathbb{R}$ are twice continuously differentiable and share some period $P>0$.",
+      "id": "classical-profile-speed-and-period",
+      "lean_fragment": "    ¬ ∃ (c P : ℝ) (W : Fin n → ℝ → ℝ),\n      c ≠ 0 ∧ 0 < P ∧\n      (∀ i, ContDiff ℝ 2 (W i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $z\\in\\mathbb{R}$ and every $i$ they obey $W_i(z+P)=W_i(z)$ and $W_i(z)\\ge 0$, with $\\sum_{i\\in\\mathbb{Z}/n\\mathbb{Z}} W_i(z)=1$.",
+      "id": "periodicity-and-simplex",
+      "lean_fragment": "      (∀ i z, W i (z + P) = W i z) ∧\n      (∀ z, (∀ i, 0 ≤ W i z) ∧ Finset.sum Finset.univ (fun i => W i z) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At least one component takes different values at two points.",
+      "id": "nonconstant-profile",
+      "lean_fragment": "      (∃ (i : Fin n) (z₁ z₂ : ℝ), W i z₁ ≠ W i z₂) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The profiles satisfy, for every $i$ and $z$,\n$$\nD W_i''(z)=c W_i'(z)-W_i(z)\\bigl(W_{i-1}(z)-W_{i+1}(z)\\bigr).\n$$",
+      "id": "profile-equation-and-nonexistence",
+      "lean_fragment": "    ¬ ∃ (c P : ℝ) (W : Fin n → ℝ → ℝ),\n      c ≠ 0 ∧ 0 < P ∧\n      (∀ i, ContDiff ℝ 2 (W i)) ∧\n      (∀ i z, W i (z + P) = W i z) ∧\n      (∀ z, (∀ i, 0 ≤ W i z) ∧ Finset.sum Finset.univ (fun i => W i z) = 1) ∧\n      (∃ (i : Fin n) (z₁ z₂ : ℝ), W i z₁ ≠ W i z₂) ∧\n      (∀ i z, D * deriv (deriv (W i)) z =\n        c * deriv (W i) z - W i z * (W (prev i) z - W (next i) z))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e879740b18f5a343a12916f4c2366d4500ca3135",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the classical periodic-profile criterion with an arbitrary positive shared period, either direction of nonzero speed and proportions in the closed simplex.",
+      "credit": "Matthew Visomirski and Christopher Griffin raised the zero-bias question on page fifteen of the first arXiv version of their paper, at the end of Section Three.",
+      "motivation": "This conjecture asks whether periodic distributions of species can sustain uniform translation when all species diffuse equally and the cycle interactions are unbiased.",
+      "statement": "For every directed cycle of length $n\\ge 3$ and every common diffusion coefficient $D>0$, the one-dimensional zero-bias spatial replicator equation has no nonconstant periodic travelling wave of nonzero speed.",
+      "title": "No periodic travelling waves in the zero-bias spatial Volterra model"
+    },
+    "zh": {
+      "contribution": "形式化陈述刻画经典周期剖面，允许任意公共正周期和任一方向的非零速度，并要求物种比例取值于闭单位单纯形。",
+      "credit": "Matthew Visomirski 与 Christopher Griffin 在论文 arXiv 第一版第十五页第三节末段提出零偏置情形。",
+      "motivation": "这一猜想询问当各物种扩散系数相同且环相互作用没有偏置时，空间周期性的物种分布能否保持匀速平移。",
+      "statement": "对每个长度 $n\\ge 3$ 的有向环和每个公共扩散系数 $D>0$，零偏置的一维空间复制子方程不存在速度非零、剖面非常值的周期行波。",
+      "title": "零偏置空间沃尔泰拉模型的周期行波不存在猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-011022-78C2-ZeroBiasVolterraPeriodicTravellingWaveConjecture",
+  "review_scope": {
+    "boundary_cases": "The three-cycle, four-cycle and vanishing species fractions are covered. The diffusion and period are positive and either nonzero sign of the speed is allowed.",
+    "correspondence": {
+      "conclusion": "For each cycle length and positive diffusivity there are no speed, common period and profiles satisfying all the restrictions together.",
+      "correspondence": "At zero bias skew symmetry makes the mean payoff vanish. Substitution of the moving coordinate and elimination of the auxiliary derivative give the second-order equation used in the target.",
+      "definitions": "Section One supplies the closed simplex, Section Two supplies modular cycle interaction, and equations six and seven supply the common-diffusion system and its moving-coordinate equation.",
+      "hypotheses": "The cycle length is at least three, diffusion is positive and common to all species, and bias is zero. A candidate profile is twice continuously differentiable, simplex valued, periodic and nonconstant, and moves at nonzero signed speed.",
+      "reviewer": "site-review-HIrGNGWMCCcNkUGFGLj73yfsky4jE-s6RMvx2P8hdJ8",
+      "scope": "The periodic interpretation follows the closed-orbit setting of Section Three for arbitrary directed cycles. The four-cycle and simplex boundary are included. Both the period and the initial distribution are unrestricted apart from the stated profile conditions.",
+      "source_statement": "In the last paragraph of Section Three the authors raise the absence of travelling waves at zero bias as future work, following their conjecture on nonzero-bias bifurcations."
+    },
+    "dependencies": "Mathlib supplies finite indices, finite sums, real differentiation and regularity. The paper supplies the simplex, the cyclic interaction and the moving-coordinate equation.",
+    "domains": "Cycle length is natural and species form a finite cyclic index set. The coordinates, speed, period, diffusivity and profile values are real.",
+    "nonvacuity": "The domain of lengths and diffusivities is inhabited. The restrictions on periodic profiles allow nonconstant simplex-valued candidates before imposing the differential equation.",
+    "preparer": "site-publication-e879740b18f5a343a12916f4c2366d4500ca3135",
+    "reviewer": "site-review-HIrGNGWMCCcNkUGFGLj73yfsky4jE-s6RMvx2P8hdJ8",
+    "source_sha256": "d6247265f01b69888f9cb84bc68e1e1e9bbaa488d3effe67d2214d040f0dd39a",
+    "target_digest": "52711cfd763b52676454735f8c4c62f688631d7488c5ad8011ba50be6f925306"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew Visomirski",
+      "Christopher Griffin"
+    ],
+    "locator": "Page fifteen, last paragraph of Section Three, immediately after Conjecture One. The travelling-wave equation is on page ten, and the cycle interaction is on page four.",
+    "path": "README.md",
+    "prior_credit": "Visomirski and Griffin proposed the zero-bias case for future work. Their travelling-wave analysis uses periodic orbits of the profile equation.",
+    "revision": "e879740b18f5a343a12916f4c2366d4500ca3135",
+    "sha256": "d6247265f01b69888f9cb84bc68e1e1e9bbaa488d3effe67d2214d040f0dd39a"
+  },
+  "source_digest": "d6247265f01b69888f9cb84bc68e1e1e9bbaa488d3effe67d2214d040f0dd39a",
+  "sources": {
+    "README.md": {
+      "sha256": "d6247265f01b69888f9cb84bc68e1e1e9bbaa488d3effe67d2214d040f0dd39a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 3 ≤ n) (D : ℝ), 0 < D →\n    let prev : Fin n → Fin n := fun i =>\n      ⟨(i.val + (n - 1)) % n, Nat.mod_lt _ (by omega)⟩\n    let next : Fin n → Fin n := fun i =>\n      ⟨(i.val + 1) % n, Nat.mod_lt _ (by omega)⟩\n    ¬ ∃ (c P : ℝ) (W : Fin n → ℝ → ℝ),\n      c ≠ 0 ∧ 0 < P ∧\n      (∀ i, ContDiff ℝ 2 (W i)) ∧\n      (∀ i z, W i (z + P) = W i z) ∧\n      (∀ z, (∀ i, 0 ≤ W i z) ∧ Finset.sum Finset.univ (fun i => W i z) = 1) ∧\n      (∃ (i : Fin n) (z₁ z₂ : ℝ), W i z₁ ≠ W i z₂) ∧\n      (∀ i z, D * deriv (deriv (W i)) z =\n        c * deriv (W i) z - W i z * (W (prev i) z - W (next i) z))\n",
+    "state": "preparing",
+    "target_digest": "52711cfd763b52676454735f8c4c62f688631d7488c5ad8011ba50be6f925306"
+  },
+  "target_id": "proposition"
+}
