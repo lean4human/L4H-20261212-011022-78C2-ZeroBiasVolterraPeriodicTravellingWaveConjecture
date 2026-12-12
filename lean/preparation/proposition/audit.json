@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The three-cycle and four-cycle are included. Zero diffusion and shorter cycles are outside the stated model.",
+      "clause": "cycle-and-diffusion",
+      "conclusion": "The nonexistence assertion applies to every length and diffusivity satisfying these restrictions.",
+      "definitions": "The dependent lower bound selects natural cycle lengths of at least three, with one common real diffusivity for all species.",
+      "dependencies": "Section Two supplies the directed cycle. Equation six of Section Three supplies the common diffusion coefficient.",
+      "hypotheses": "The antecedent requires strictly positive diffusion and supplies the lower bound on the cycle length.",
+      "nonvacuity": "The parameter domain includes three species with unit diffusion, giving a concrete admissible pair.",
+      "quantifiers": "The natural cycle length and real diffusivity are universally quantified before any profile is considered.",
+      "scope_and_credit": "The zero-bias paragraph follows Conjecture One. The earlier conjecture supplies the ring context and places its four-cycle exception on nonzero bias.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predecessor of the first index is the last index, and the successor of the last index is the first.",
+      "clause": "cyclic-neighbours",
+      "conclusion": "The two total finite index maps encode the cycle neighbours used in the interaction term.",
+      "definitions": "The predecessor adds the length minus one before reducing modulo the length. The successor adds one and reduces modulo the length.",
+      "dependencies": "Section Two specifies modular addition and subtraction and the zero-bias interaction for predecessor and successor.",
+      "hypotheses": "The lower bound on the cycle length guarantees a positive modulus and distinct predecessor and successor.",
+      "nonvacuity": "The finite index type is inhabited at every admitted length, and each of the two neighbour maps is a permutation.",
+      "quantifiers": "Both neighbour maps are defined at every index of the finite type for the selected cycle length.",
+      "scope_and_credit": "The finite representatives starting at zero relabel the paper’s cyclic species with the same orientation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a component vanishes at a point, its reaction vanishes there. Its diffusion term still belongs to the spatial equation.",
+      "clause": "zero-bias-reaction",
+      "conclusion": "The reaction is the species fraction multiplied by the difference of its predecessor and successor fractions.",
+      "definitions": "At zero bias the predecessor coefficient is one and the successor coefficient is minus one. Skew symmetry makes the mean payoff vanish.",
+      "dependencies": "Equations one and two supply replicator normalization. Section Two supplies the cycle and equation six adds the diffusion term.",
+      "hypotheses": "Diffusion is shared among species, and the zero bias value is substituted into the interaction before the profile equation is stated.",
+      "nonvacuity": "The mean payoff identity holds for every real concentration vector, including points where some fractions vanish.",
+      "quantifiers": "The reduced reaction formula is applied to every species and every real coordinate of the candidate profile.",
+      "scope_and_credit": "The clause specializes the common-diffusion spatial model of Visomirski and Griffin to the zero bias of their own question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either sign of the moving-coordinate coefficient is allowed. The common period is positive and can be any period of the profile.",
+      "clause": "classical-profile-speed-and-period",
+      "conclusion": "Every classical periodic travelling wave in this setting has witness data of the specified type.",
+      "definitions": "The common moving coordinate expresses each species fraction as its profile, which has two continuous derivatives.",
+      "dependencies": "Page ten gives the moving-coordinate substitution and the two first-order equations in equation seven.",
+      "hypotheses": "The speed is nonzero, the period is strictly positive and each component meets the same differentiability requirement.",
+      "nonvacuity": "Smooth periodic profiles exist independently of the equation, which imposes an additional restriction on the witness.",
+      "quantifiers": "The candidate witness chooses a real signed speed, a real period and a real profile function for each species.",
+      "scope_and_credit": "Twice continuous differentiability and a shared unspecified period express the classical periodic-orbit setting of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero components are allowed. Nonnegativity and the unit sum imply that each component is at most one.",
+      "clause": "periodicity-and-simplex",
+      "conclusion": "Together the conditions specify a periodic spatial profile with values in the space of species proportions.",
+      "definitions": "The period identity uses the same shift for all components, while the component values form a closed unit simplex vector.",
+      "dependencies": "Section One defines the closed simplex. Section Three uses periodic solutions of the travelling-wave equation.",
+      "hypotheses": "All species fractions are nonnegative and their finite sum is one. The witness has already selected a positive period.",
+      "nonvacuity": "Uniform proportions satisfy periodicity and the simplex conditions, and the separate nonconstancy clause excludes that constant profile.",
+      "quantifiers": "The period identity holds for every species and coordinate. The simplex constraints hold at every real coordinate.",
+      "scope_and_credit": "The interpretation retains simplex-boundary concentrations and permits any shared positive period in the original periodic-orbit setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Individual species may have constant profiles, including identically zero profiles, if another species varies.",
+      "clause": "nonconstant-profile",
+      "conclusion": "Homogeneous constant profiles are excluded from the nonexistence assertion by the two-point inequality.",
+      "definitions": "A vector profile is nonconstant exactly when one of its components takes different values at two coordinates.",
+      "dependencies": "Section Three identifies periodic travelling waves with closed trajectories of the profile system, which are nontrivial for genuine waves.",
+      "hypotheses": "The inequality belongs to the candidate wave alongside smoothness, periodicity and the simplex constraints.",
+      "nonvacuity": "Small opposite smooth periodic changes to two uniform components realize nonconstant simplex-valued profiles before imposing the equation.",
+      "quantifiers": "The witness supplies one species and two real coordinates whose profile values are unequal.",
+      "scope_and_credit": "Nonconstancy expresses a genuine periodic wave and imposes no prescribed profile shape or initial value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reduced reaction uses predecessor minus successor and is subtracted in the profile equation. The first derivatives share the period by differentiation.",
+      "clause": "profile-equation-and-nonexistence",
+      "conclusion": "Diffusion times the second derivative equals the signed speed times the first derivative minus the reduced reaction. The claim excludes every such witness.",
+      "definitions": "The time derivative becomes the signed speed times the first profile derivative. The second spatial derivative becomes the second profile derivative.",
+      "dependencies": "Eliminating the auxiliary derivative in equation seven gives the displayed equation after the zero-bias reaction from Section Two is inserted.",
+      "hypotheses": "The witness is twice continuously differentiable, has a positive common period and satisfies the closed-simplex and nonconstancy clauses.",
+      "nonvacuity": "The pointwise equation imposes a condition on every candidate profile, and nonexistence is asserted only after all witness conditions are joined.",
+      "quantifiers": "The real speed, period and profile witness is negated jointly. The equation within that witness holds at every species and coordinate.",
+      "scope_and_credit": "The direction is the conjectural absence raised at the end of Section Three. Conjecture Two instead addresses convergence from prescribed initial data.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9b5c614f2821a1214d4ff2baba548c45bf5a4c3bc5baf0585a8d7badedaee651",
+  "repository": "lean4human/L4H-20261212-011022-78C2-ZeroBiasVolterraPeriodicTravellingWaveConjecture",
+  "reviewer_operation": "site-review-HIrGNGWMCCcNkUGFGLj73yfsky4jE-s6RMvx2P8hdJ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph of Section Three supplies the zero-bias nonexistence direction. It refers back to the arbitrary-cycle common-diffusion model and periodic trajectories of equation seven. The frozen statement retains all cycle lengths in that setting and all positive diffusion coefficients, and encodes a travelling wave by a classical nonconstant simplex-valued profile, any common positive period and either nonzero signed speed. The closed simplex is the one defined in Section One. The differential law results from the cycle reaction in Section Two and the moving-coordinate equation in Section Three. The authors leave the assertion as future work.",
+  "source_digest": "d6247265f01b69888f9cb84bc68e1e1e9bbaa488d3effe67d2214d040f0dd39a",
+  "target_id": "proposition"
+}
