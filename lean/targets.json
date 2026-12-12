@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-011022-78C2-ZeroBiasVolterraPeriodicTravellingWaveConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every directed cycle of length $n\\ge 3$ and every common diffusion coefficient $D>0$, the one-dimensional zero-bias spatial replicator equation has no nonconstant periodic travelling wave of nonzero speed.",
+          "title": "No periodic travelling waves in the zero-bias spatial Volterra model",
+          "value": "Resolving the conjecture would determine whether a spatially periodic species distribution can keep translating in the unbiased cycle model with common diffusion."
+        },
+        "zh": {
+          "statement": "对每个长度 $n\\ge 3$ 的有向环和每个公共扩散系数 $D>0$，零偏置的一维空间复制子方程不存在速度非零、剖面非常值的周期行波。",
+          "title": "零偏置空间沃尔泰拉模型的周期行波不存在猜想",
+          "value": "解决这一猜想将确定在各物种扩散系数相同的零偏置环模型中，空间周期性的物种分布能否持续平移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew Visomirski",
+          "Christopher Griffin"
+        ],
+        "locator": "Page fifteen, last paragraph of Section Three, immediately after Conjecture One. The travelling-wave equation is on page ten, and the cycle interaction is on page four.",
+        "path": "README.md",
+        "prior_credit": "Visomirski and Griffin proposed the zero-bias case for future work. Their travelling-wave analysis uses periodic orbits of the profile equation.",
+        "revision": "e879740b18f5a343a12916f4c2366d4500ca3135",
+        "sha256": "d6247265f01b69888f9cb84bc68e1e1e9bbaa488d3effe67d2214d040f0dd39a"
+      },
+      "state": "preparing",
+      "target_digest": "52711cfd763b52676454735f8c4c62f688631d7488c5ad8011ba50be6f925306"
+    }
+  }
 }
